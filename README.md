@@ -1,107 +1,79 @@
+# Community Asset and Youth Mapping
 
+A small frontend prototype for mapping a simulated community centre and its community resources.
 
-Community Asset and Youth Mapping is a web-based prototype designed to identify, map, and manage community resources.
-
-The project helps demonstrate how educational centres, healthcare facilities, skill development centres, sports facilities, libraries, and other community resources can be mapped around a selected centre.
+> **Prototype notice:** All resource names, locations, and contact details included in this project are fictional placeholders. They do not represent verified organisations, services, or real contacts.
 
 ## Features
 
-### 1. Centre Setup
-- Select a sample centre location.
-- Enter latitude and longitude.
-- Adjust the centre radius between 8 km and 10 km.
-- Drag the centre marker or click on the map to change its location.
+- Interactive map powered by [Leaflet](https://leafletjs.com/) and OpenStreetMap tiles.
+- Simulated centre marker and adjustable 8–10 km radius.
+- Eight configurable resource types: Education, Healthcare, Skill Development, Sports, Community Centre, Library, Youth Support, and Other.
+- Eight simulated sample resource records.
+- Labelled resource markers with detail popups.
+- Resource form with required-field, email, phone, and coordinate validation.
+- Resource cards showing the submitted fields and a **View on Map** action.
+- Responsive layout for smaller screens.
 
-### 2. Interactive Map
-- Interactive map using Leaflet.js.
-- OpenStreetMap integration.
-- Displays the selected centre and radius.
-- Displays labelled simulated community resources.
-
-### 3. Resource Management
-- Add new community resources.
-- Select resource types from an extendable list.
-- View resource information in readable detail cards.
-- Locate resources using map markers.
-
-### 4. Resource Information
-
-Each resource contains:
-
-- Resource name
-- Resource type
-- Address / Area
-- Contact person
-- Phone number
-- Email address
-- Latitude
-- Longitude
-- Description
-
-### 5. Simulated Sample Data
-
-The prototype includes sample resources such as:
-
-- Sample Learning Centre
-- Sample Health Centre
-- Sample Skill Centre
-- Sample Sports Centre
-- Sample Community Library
-
-All sample names and contact details are fictional placeholders.
-
-## Technologies Used
-
-- HTML5 – Website structure
-- CSS3 – Styling and responsive design
-- JavaScript – Application functionality
-- Leaflet.js – Interactive maps
-- OpenStreetMap – Map tiles
-
-## Project Structure
+## Project files
 
 ```text
-Community-Mapping/
-│
+project-folder/
 ├── index.html
 ├── style.css
 ├── script.js
 └── README.md
 ```
 
-## How to Run the Project
+Keep the three application files in the same folder.
 
-1. Clone or download the repository.
+## Run locally
+
+1. Download or clone this repository.
 2. Open the project folder in Visual Studio Code.
-3. Install the Live Server extension.
-4. Open `index.html`.
-5. Right-click and select Open with Live Server.
-6. Explore the centre setup and resource management features.
+3. Open `index.html` with the Live Server extension, or serve the folder using any local web server.
+4. Keep an internet connection available so the Leaflet library and map tiles can load.
 
-An internet connection is required for the external Leaflet library and OpenStreetMap tiles.
+## Add a resource
 
-## Future Improvements
+1. Complete all fields in **Add New Resource**.
+2. Choose a resource type from the dropdown.
+3. Enter a fictional/sample address and contact details when testing.
+4. Enter valid latitude and longitude values.
+5. Select **Add Resource**.
+6. The new resource appears in the resource list and on the map. Select its map marker or **View on Map** to inspect its details.
 
-- Database integration for permanent resource storage.
-- User authentication and role-based access.
-- Search and filter resources by type.
-- Resource verification and approval.
-- Secure contact information management.
-- Consent-based youth registration.
-- Improved map-based resource discovery.
+## Add another resource type
 
-## Important Note
+Edit the `RESOURCE_TYPES` array near the top of `script.js` and add a new string, for example:
 
-This is a demonstration prototype using simulated data.
+```js
+const RESOURCE_TYPES = [
+  "Education",
+  "Healthcare",
+  "Skill Development",
+  "Sports",
+  "Community Centre",
+  "Library",
+  "Youth Support",
+  "Other",
+  "Transport"
+];
+```
 
-It does not contain verified organisation records, approved contacts, or confirmed real-world service coverage.
+The dropdown is populated from this array. Add a matching sample resource to the `resources` array if you want that type represented in the initial demo data.
 
-Real community information should only be added after appropriate staff approval and consent.
+## Data and limitations
 
-## Project Status
+This is a frontend-only demonstration. Resources added through the form are held in JavaScript memory and will be cleared when the page is refreshed. No database or permanent storage is connected. Use only fictional placeholder information until staff confirm that any real-world data is approved for this prototype.
 
-Prototype – Under Development
+The map uses external Leaflet and OpenStreetMap resources, so map display requires internet access.
 
-## Contributors
+## Suggested manual tests
 
-Community Asset and Youth Mapping Project Team
+- Confirm that all eight sample resources appear in the resource list and as labelled map markers.
+- Open each marker popup and check its fields.
+- Add a resource and confirm it appears in both places.
+- Try invalid latitude/longitude values and confirm validation prevents submission.
+- Change the centre coordinates and radius, then use **Reset** to restore the default centre.
+- Check the layout at desktop and mobile widths.
